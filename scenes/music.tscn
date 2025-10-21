@@ -1,0 +1,7 @@
+[gd_scene load_steps=2 format=3 uid="uid://c4yovipvoev6r"]
+
+[ext_resource type="AudioStream" uid="uid://dokf5duqgvmip" path="res://assets/sfx/garminal-main.wav" id="1_3h6ak"]
+
+[node name="Music" type="AudioStreamPlayer2D"]
+stream = ExtResource("1_3h6ak")
+autoplay = true

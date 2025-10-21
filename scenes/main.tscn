@@ -1,0 +1,147 @@
+[gd_scene load_steps=9 format=3 uid="uid://cxn1io120hfui"]
+
+[ext_resource type="PackedScene" uid="uid://cslou7wbj1h15" path="res://scenes/terminal.tscn" id="1_o5qli"]
+[ext_resource type="PackedScene" uid="uid://dgajqbvim1hpr" path="res://scenes/plot.tscn" id="2_0wfyh"]
+[ext_resource type="Script" uid="uid://kbg4msy6fyle" path="res://scripts/gardenController.gd" id="2_sugp2"]
+[ext_resource type="FontFile" uid="uid://bext400v6rr3o" path="res://SourceCodePro-Regular.ttf" id="4_jyhfs"]
+[ext_resource type="PackedScene" uid="uid://c4yovipvoev6r" path="res://scenes/music.tscn" id="5_tbgi4"]
+[ext_resource type="Shader" uid="uid://comwpjlca0qlm" path="res://crt.gdshader" id="6_tefeu"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_o6xl0"]
+shader = ExtResource("6_tefeu")
+
+[sub_resource type="QuadMesh" id="QuadMesh_tipki"]
+size = Vector2(1280, 720)
+center_offset = Vector3(640, 360, 0)
+
+[node name="main" type="Node2D"]
+
+[node name="terminal" parent="." instance=ExtResource("1_o5qli")]
+offset_left = -24.0
+offset_top = 1.0
+offset_right = -24.0
+offset_bottom = 1.0
+scale = Vector2(1.1539137, 1.087279)
+
+[node name="garden" type="Node" parent="."]
+script = ExtResource("2_sugp2")
+
+[node name="Plot_a1" parent="garden" instance=ExtResource("2_0wfyh")]
+position = Vector2(908, 435)
+coordinate_x = 1
+coordinate_y = 1
+
+[node name="Plot_b1" parent="garden" instance=ExtResource("2_0wfyh")]
+z_index = -1
+position = Vector2(834, 393)
+coordinate_x = 2
+coordinate_y = 1
+
+[node name="Plot_c1" parent="garden" instance=ExtResource("2_0wfyh")]
+z_index = -2
+position = Vector2(760, 351)
+coordinate_x = 3
+coordinate_y = 1
+
+[node name="Plot_a2" parent="garden" instance=ExtResource("2_0wfyh")]
+z_index = -1
+position = Vector2(982, 393)
+coordinate_x = 1
+coordinate_y = 2
+
+[node name="Plot_b2" parent="garden" instance=ExtResource("2_0wfyh")]
+z_index = -2
+position = Vector2(908, 351)
+coordinate_x = 2
+coordinate_y = 2
+
+[node name="Plot_c2" parent="garden" instance=ExtResource("2_0wfyh")]
+z_index = -3
+position = Vector2(834, 309)
+coordinate_x = 3
+coordinate_y = 2
+
+[node name="Plot_a3" parent="garden" instance=ExtResource("2_0wfyh")]
+z_index = -2
+position = Vector2(1056, 351)
+coordinate_x = 1
+coordinate_y = 3
+
+[node name="Plot_b3" parent="garden" instance=ExtResource("2_0wfyh")]
+z_index = -3
+position = Vector2(982, 309)
+coordinate_x = 2
+coordinate_y = 3
+
+[node name="Plot_c3" parent="garden" instance=ExtResource("2_0wfyh")]
+z_index = -4
+position = Vector2(908, 267)
+coordinate_x = 3
+coordinate_y = 3
+
+[node name="plot labels" type="Node" parent="."]
+
+[node name="a" type="Label" parent="plot labels"]
+offset_left = 832.0
+offset_top = 485.0
+offset_right = 854.0
+offset_bottom = 530.0
+theme_override_fonts/font = ExtResource("4_jyhfs")
+theme_override_font_sizes/font_size = 32
+text = "a"
+
+[node name="b" type="Label" parent="plot labels"]
+offset_left = 756.0
+offset_top = 444.0
+offset_right = 778.0
+offset_bottom = 489.0
+theme_override_fonts/font = ExtResource("4_jyhfs")
+theme_override_font_sizes/font_size = 32
+text = "b"
+
+[node name="c" type="Label" parent="plot labels"]
+offset_left = 684.0
+offset_top = 394.0
+offset_right = 706.0
+offset_bottom = 439.0
+theme_override_fonts/font = ExtResource("4_jyhfs")
+theme_override_font_sizes/font_size = 32
+text = "c"
+
+[node name="1" type="Label" parent="plot labels"]
+offset_left = 961.0
+offset_top = 487.0
+offset_right = 983.0
+offset_bottom = 532.0
+theme_override_fonts/font = ExtResource("4_jyhfs")
+theme_override_font_sizes/font_size = 32
+text = "1"
+
+[node name="2" type="Label" parent="plot labels"]
+offset_left = 1043.0
+offset_top = 444.0
+offset_right = 1065.0
+offset_bottom = 489.0
+theme_override_fonts/font = ExtResource("4_jyhfs")
+theme_override_font_sizes/font_size = 32
+text = "2"
+
+[node name="3" type="Label" parent="plot labels"]
+offset_left = 1116.0
+offset_top = 401.0
+offset_right = 1138.0
+offset_bottom = 446.0
+theme_override_fonts/font = ExtResource("4_jyhfs")
+theme_override_font_sizes/font_size = 32
+text = "3"
+
+[node name="Music" parent="." instance=ExtResource("5_tbgi4")]
+playback_type = 1
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="MeshInstance2D" type="MeshInstance2D" parent="CanvasLayer"]
+texture_repeat = 2
+material = SubResource("ShaderMaterial_o6xl0")
+position = Vector2(71, -11)
+mesh = SubResource("QuadMesh_tipki")

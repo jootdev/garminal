@@ -1,0 +1,33 @@
+[gd_scene load_steps=6 format=3 uid="uid://dgajqbvim1hpr"]
+
+[ext_resource type="Script" uid="uid://r57ckfsp607y" path="res://scripts/plot.gd" id="1_cyvgl"]
+[ext_resource type="Texture2D" uid="uid://bibme2lva1675" path="res://assets/art/plot.png" id="1_syd1t"]
+[ext_resource type="Texture2D" uid="uid://cspgyxfekpgwh" path="res://assets/art/weeds.png" id="3_410i3"]
+[ext_resource type="AudioStream" uid="uid://cnxy55ko3quur" path="res://assets/sfx/plant.mp3" id="4_ryjlh"]
+[ext_resource type="AudioStream" uid="uid://b7wc73hres4q8" path="res://assets/sfx/burn.wav" id="5_ryjlh"]
+
+[node name="Plot" type="Node2D"]
+script = ExtResource("1_cyvgl")
+
+[node name="plot" type="Sprite2D" parent="."]
+z_index = -2
+position = Vector2(0, 1)
+scale = Vector2(4.6640625, 4.6640625)
+texture = ExtResource("1_syd1t")
+
+[node name="weeds" type="Sprite2D" parent="."]
+visible = false
+position = Vector2(0, -53.999992)
+scale = Vector2(2.8660944, 2.8660944)
+texture = ExtResource("3_410i3")
+
+[node name="plant" type="Sprite2D" parent="."]
+z_index = -1
+position = Vector2(-2, -38)
+scale = Vector2(2.7, 2.7)
+
+[node name="audioPlant" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("4_ryjlh")
+
+[node name="audioBurn" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("5_ryjlh")
